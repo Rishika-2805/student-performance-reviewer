@@ -1,0 +1,21 @@
+student_id,first_name,last_name,class,avg_score_last3,attendance_rate_30d,missed_assignments,prev_grade,teacher_comments
+1,Aarav,Kumar,10A,71.3,0.91,1,8,Shows good understanding of Maths concepts
+2,Aditi,Sharma,10B,59.4,0.77,2,6,Needs to complete homework on time
+3,Arjun,Patel,10A,82.6,0.95,0,9,Excellent performance in Science labs
+4,Diya,Nair,10C,47.1,0.61,3,5,Struggles with Social Studies
+5,Kabir,Singh,10B,65.9,0.86,1,7,Actively participates in discussions
+6,Neha,Gupta,10A,42.4,0.59,4,4,Frequently absent; affects progress
+7,Rohan,Verma,10C,77.8,0.92,0,8,Strong analytical skills in CS
+8,Sana,Mehta,10B,53.1,0.7,2,5,Needs improvement in writing tasks
+9,Tara,Iyer,10A,87.4,0.97,0,9,Outstanding Maths and English performance
+10,Vivaan,Reddy,10C,62.8,0.83,1,7,Shows consistency but needs more practice
+11,Yash,Kapoor,10A,44.9,0.67,3,5,Needs support in Science
+12,Zara,Khan,10B,72.6,0.88,1,8,Very active and attentive in class
+13,Anika,Joshi,10C,57.4,0.76,2,6,Needs better understanding of CS basics
+14,Rahul,Das,10A,81.1,0.93,0,8,Excellent in assignments and projects
+15,Priya,Chopra,10B,51.7,0.68,3,5,Struggles with reading comprehension
+16,Siddharth,Malhotra,10C,74.2,0.9,1,7,Good improvement in Science
+17,Kriti,Jha,10A,35.6,0.54,5,3,Very low attendance; needs guidance
+18,Maya,Bose,10B,67.1,0.84,1,7,Active participant in class tasks
+19,Vikas,Kumar,10C,56.9,0.78,2,6,Needs improvement in homework quality
+20,Riya,Patel,10A,90.9,0.98,0,10,Exceptional performance in all subjects
