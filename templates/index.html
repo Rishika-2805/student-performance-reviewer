@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Student Performance Reviewer</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f6f8fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    input[type="file"] {
+      display: block;
+      margin: 10px auto 20px auto;
+      font-size: 15px;
+    }
+
+    button {
+      display: inline-block;
+      padding: 12px 22px;
+      margin: 5px;
+      border: none;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+      color: white;
+    }
+
+    #uploadBtn {
+      background: #2563eb;
+    }
+    #uploadBtn:hover {
+      background: #1d4ed8;
+    }
+
+    #downloadBtn {
+      background: #16a34a;
+    }
+    #downloadBtn:hover {
+      background: #15803d;
+    }
+
+    #status {
+      text-align: center;
+      font-size: 15px;
+      margin-top: 18px;
+      color: #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #2563eb;
+      color: white;
+      padding: 12px;
+      font-weight: 500;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Color-coded rows */
+    tr.high { background: #ffe1e1; }
+    tr.medium { background: #fff4d6; }
+    tr.low { background: #e4ffe9; }
+
+    /* Smooth fade-in */
+    #results {
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Student Performance Reviewer</h2>
+    <p>Upload your CSV file to analyze student risk levels and generate AI-based reviews.</p>
+
+    <input type="file" id="fileinput" accept=".csv" />
+
+    <div style="text-align:center;">
+      <button id="uploadBtn">Upload & Analyze</button>
+      <button id="downloadBtn">Download CSV</button>
+    </div>
+
+    <div id="status"></div>
+    <div id="results"></div>
+  </div>
+
+<script>
+document.getElementById("uploadBtn").onclick = async () => {
+  const fi = document.getElementById("fileinput");
+  if (!fi.files.length) return alert("Please select a CSV file.");
+
+  const fd = new FormData();
+  fd.append("file", fi.files[0]);
+
+  document.getElementById("status").innerText = "Analyzing...";
+  const res = await fetch("/api/predict_csv", { method:"POST", body: fd });
+  const json = await res.json();
+
+  if (!res.ok) {
+    document.getElementById("status").innerText = "Error: " + json.error;
+    return;
+  }
+
+  document.getElementById("status").innerText = `Analysis complete. Showing ${json.count} students.`;
+
+  const rows = json.results;
+  let html = `
+    <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Score</th><th>Attendance</th><th>Missed</th>
+        <th>Risk %</th><th>Risk Level</th><th>AI Review</th>
+      </tr>
+    </thead><tbody>
+  `;
+
+  for (const r of rows) {
+    html += `
+      <tr class="${r.risk_label.toLowerCase()}">
+        <td>${r.student_id}</td>
+        <td>${r.first_name} ${r.last_name}</td>
+        <td>${r.avg_score_last3}</td>
+        <td>${r.attendance_rate_30d}</td>
+        <td>${r.missed_assignments}</td>
+        <td>${r.risk_proba}%</td>
+        <td>${r.risk_label}</td>
+        <td>${r.auto_review}</td>
+      </tr>
+    `;
+  }
+
+  html += "</tbody></table>";
+  document.getElementById("results").innerHTML = html;
+};
+
+document.getElementById("downloadBtn").onclick = async () => {
+  const fi = document.getElementById("fileinput");
+  if (!fi.files.length) return alert("Choose a CSV file.");
+
+  const fd = new FormData();
+  fd.append("file", fi.files[0]);
+
+  document.getElementById("status").innerText = "Preparing download...";
+
+  const res = await fetch("/api/predict_csv_download", { method:"POST", body: fd });
+  if (!res.ok) {
+    const json = await res.json();
+    return document.getElementById("status").innerText = "Error: " + json.error;
+  }
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "predictions.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("status").innerText = "CSV downloaded.";
+};
+</script>
+
+</body>
+</html>

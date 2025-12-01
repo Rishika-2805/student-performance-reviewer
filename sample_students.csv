@@ -1,0 +1,32 @@
+student_id,first_name,last_name,class,avg_score_last3,attendance_rate_30d,missed_assignments,prev_grade,teacher_comments
+1,Stu1,Test,10B,72.5,0.85,2,7,Frequently absent
+2,Stu2,Test,10A,63.6,0.76,1,6,Frequently absent
+3,Stu3,Test,10B,58.0,0.94,0,6,Missing assignments
+4,Stu4,Test,10A,86.9,1.0,0,9,Shows good progress
+5,Stu5,Test,10B,77.2,0.69,1,8,Incomplete homework
+6,Stu6,Test,10A,61.2,0.85,1,6,Excellent participation
+7,Stu7,Test,10B,56.8,0.88,1,6,Strong in theory
+8,Stu8,Test,10A,34.6,1.0,0,3,Needs improvement
+9,Stu9,Test,10B,56.0,1.0,0,6,Missing assignments
+10,Stu10,Test,10A,59.5,0.92,1,6,Excellent participation
+11,Stu11,Test,10B,68.1,0.63,6,7,Incomplete homework
+12,Stu12,Test,10A,76.2,0.65,8,8,Missing assignments
+13,Stu13,Test,10B,73.7,0.98,2,7,Strong in theory
+14,Stu14,Test,10A,74.9,0.9,2,7,Strong in theory
+15,Stu15,Test,10B,48.4,0.73,4,5,Struggles with math
+16,Stu16,Test,10A,72.0,0.96,0,7,Struggles with math
+17,Stu17,Test,10B,100.0,0.76,1,10,Missing assignments
+18,Stu18,Test,10A,67.3,0.86,1,7,Excellent participation
+19,Stu19,Test,10B,61.7,0.91,2,6,Incomplete homework
+20,Stu20,Test,10A,89.3,0.97,2,9,Missing assignments
+21,Stu21,Test,10B,68.9,0.91,0,7,Struggles with math
+22,Stu22,Test,10A,59.8,0.96,0,6,Shows good progress
+23,Stu23,Test,10B,54.5,0.83,0,5,Struggles with math
+24,Stu24,Test,10A,51.9,0.81,1,5,Shows good progress
+25,Stu25,Test,10B,59.9,0.77,2,6,Shows good progress
+26,Stu26,Test,10A,55.1,0.85,0,6,Excellent participation
+27,Stu27,Test,10B,64.7,0.67,2,6,Shows good progress
+28,Stu28,Test,10A,64.0,0.91,0,6,Incomplete homework
+29,Stu29,Test,10B,62.1,0.91,0,6,Excellent participation
+30,Stu30,Test,10A,94.5,0.64,1,9,Incomplete homework
+
